@@ -8,22 +8,6 @@
     },
     "version": "1.0.0"
   },
-  "servers": [
-    {
-      "url": "https://{host}/pos-layer-service",
-      "variables": {
-        "host": {
-          "description": "The hostname of the API server",
-          "default": "api.platform.pagopa.it",
-          "enum": [
-            "api.platform.pagopa.it",
-            "api.dev.platform.pagopa.it",
-            "api.uat.platform.pagopa.it"
-          ]
-        }
-      }
-    }
-  ],
   "tags": [
     {
       "name": "ci-layer",
@@ -130,6 +114,34 @@
                 }
               }
             }
+          },
+          "502": {
+            "description": "Bad gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "status": 502,
+                  "detail": "Bad Gateway"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "status": 504,
+                  "detail": "Gateway timeout"
+                }
+              }
+            }
           }
         }
       }
@@ -190,20 +202,6 @@
           "401": {
             "description": "Unauthorized"
           },
-          "404": {
-            "description": "No result found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemJson"
-                },
-                "example": {
-                  "status": 404,
-                  "detail": "Not Found"
-                }
-              }
-            }
-          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -214,6 +212,34 @@
                 "example": {
                   "status": 500,
                   "detail": "Internal server error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "status": 502,
+                  "detail": "Bad Gateway"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemJson"
+                },
+                "example": {
+                  "status": 504,
+                  "detail": "Gateway timeout"
                 }
               }
             }
@@ -698,7 +724,7 @@
             "items": {
               "$ref": "#/components/schemas/PosTerminal"
             },
-            "minItems": 1
+            "minItems": 0
           }
         },
         "required": [
@@ -1091,7 +1117,7 @@
         "type": "object",
         "required": [
           "terminalId",
-          "debtPosition"
+          "debtPositions"
         ],
         "properties": {
           "terminalId": {
@@ -1120,15 +1146,7 @@
               "TO_CREATE_PROVIDED_IUV",
               "CI_PROVIDED"
             ],
-            "description": "
-            Defines how the debt position is managed:
-
-            * `CI_PROVIDED`: The Creditor Institution provides the identifier of a pre-existing debt position.
-
-            * `TO_CREATE`: The POS Gateway pagoPA creates a new debt position on the fly using the provided details and generating a new IUV.
-
-            * `TO_CREATE_PROVIDED_IUV`: The POS Gateway pagoPA creates a new debt position on the fly using the provided details and the specific IUV supplied by the Creditor Institution.
-            "
+            "description": "Defines how the debt position is managed:\n\n* `CI_PROVIDED`: The Creditor Institution provides the identifier of a pre-existing debt position.\n\n* `TO_CREATE`: The POS Gateway pagoPA creates a new debt position on the fly using the provided details and generating a new IUV.\n\n* `TO_CREATE_PROVIDED_IUV`: The POS Gateway pagoPA creates a new debt position on the fly using the provided details and the specific IUV supplied by the Creditor Institution."
           },
           "details": {
             "type": "object",
