@@ -8,22 +8,6 @@
     },
     "version": "1.0.0"
   },
-  "servers": [
-    {
-      "url": "https://{host}/pos-layer-service",
-      "variables": {
-        "host": {
-          "description": "The hostname of the API server",
-          "default": "api.platform.pagopa.it",
-          "enum": [
-            "api.platform.pagopa.it",
-            "api.dev.platform.pagopa.it",
-            "api.uat.platform.pagopa.it"
-          ]
-        }
-      }
-    }
-  ],
   "tags": [
     {
       "name": "psp-pos-layer",
@@ -99,20 +83,6 @@
           },
           "401": {
             "description": "Unauthorized"
-          },
-          "404": {
-            "description": "No result found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemJson"
-                },
-                "example": {
-                  "status": 404,
-                  "detail": "Not found"
-                }
-              }
-            }
           },
           "500": {
             "description": "Internal server error",
@@ -726,7 +696,9 @@
       },
       "TerminalId": {
         "type": "string",
-        "description": "the POS unique terminal identifier"
+        "description": "the POS unique terminal identifier",
+        "minLength": 8,
+        "maxLength": 8
       },
       "SessionId": {
         "type": "string",
@@ -1052,7 +1024,7 @@
             "items": {
               "$ref": "#/components/schemas/PosTerminal"
             },
-            "minItems": 1
+            "minItems": 0
           }
         },
         "required": [
