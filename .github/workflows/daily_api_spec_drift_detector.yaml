@@ -289,6 +289,10 @@ jobs:
           merge-multiple: true
         continue-on-error: true
 
+      - name: Prepare shared OpenAPI normalization filter
+        run: |
+          cp .github/scripts/normalize_openapi.jq "$RUNNER_TEMP/normalize_openapi.jq"
+
       - name: Stage APIM PROD specs for unified PR
         run: |
           set -e
@@ -297,11 +301,7 @@ jobs:
             rel="${file#apim-prod/}"
             dest="openapi/$rel"
             mkdir -p "$(dirname "$dest")"
-            jq '
-              .paths |= with_entries(
-                select(.key != "/info" and (.key | contains("/internal") | not))
-              )
-            ' "$file" | jq --indent 4 '.' > "$dest"
+            jq --indent 4 --arg filename "$rel" -f "$RUNNER_TEMP/normalize_openapi.jq" "$file" > "$dest"
           done
           git add -A openapi
           rm -rf apim-prod artifacts
@@ -348,11 +348,7 @@ jobs:
             rel="${file#apim-uat/}"
             dest="openapi/$rel"
             mkdir -p "$(dirname "$dest")"
-            jq '
-              .paths |= with_entries(
-                select(.key != "/info" and (.key | contains("/internal") | not))
-              )
-            ' "$file" | jq --indent 4 '.' > "$dest"
+            jq --indent 4 --arg filename "$rel" -f "$RUNNER_TEMP/normalize_openapi.jq" "$file" > "$dest"
           done
           git add -A openapi
           rm -rf apim-uat
